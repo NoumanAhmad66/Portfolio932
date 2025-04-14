@@ -1,12 +1,18 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, ButtonHTMLAttributes } from "react";
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  ButtonHTMLAttributes,
+} from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type Direction = "TOP" | "LEFT" | "BOTTOM" | "RIGHT";
 
-interface HoverBorderGradientProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface HoverBorderGradientProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
   containerClassName?: string;
   className?: string;
   duration?: number;
@@ -19,6 +25,8 @@ export function HoverBorderGradient({
   duration = 1,
   clockwise = true,
   children,
+  onMouseEnter,
+  onMouseLeave,
   ...buttonProps
 }: HoverBorderGradientProps) {
   const [hovered, setHovered] = useState(false);
@@ -28,7 +36,11 @@ export function HoverBorderGradient({
     (current: Direction): Direction => {
       const dirs: Direction[] = ["TOP", "LEFT", "BOTTOM", "RIGHT"];
       const idx = dirs.indexOf(current);
-      return dirs[clockwise ? (idx - 1 + dirs.length) % dirs.length : (idx + 1) % dirs.length];
+      return dirs[
+        clockwise
+          ? (idx - 1 + dirs.length) % dirs.length
+          : (idx + 1) % dirs.length
+      ];
     },
     [clockwise]
   );
@@ -47,7 +59,10 @@ export function HoverBorderGradient({
 
   useEffect(() => {
     if (!hovered) {
-      const iv = setInterval(() => setDirection((prev) => rotateDirection(prev)), duration * 1000);
+      const iv = setInterval(
+        () => setDirection((prev) => rotateDirection(prev)),
+        duration * 1000
+      );
       return () => clearInterval(iv);
     }
   }, [hovered, duration, rotateDirection]);
@@ -55,13 +70,13 @@ export function HoverBorderGradient({
   return (
     <button
       {...buttonProps}
-      onMouseEnter={() => {
+      onMouseEnter={(e) => {
         setHovered(true);
-        buttonProps.onMouseEnter?.(new MouseEvent("mouseenter") as any);
+        onMouseEnter?.(e);
       }}
-      onMouseLeave={() => {
+      onMouseLeave={(e) => {
         setHovered(false);
-        buttonProps.onMouseLeave?.(new MouseEvent("mouseleave") as any);
+        onMouseLeave?.(e);
       }}
       className={cn(
         "relative flex rounded-lg bg-black/20 hover:bg-black/10 transition duration-500 " +
