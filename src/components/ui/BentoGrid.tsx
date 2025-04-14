@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState , useEffect } from "react";
 
 
 // Also install this npm i --save-dev @types/react-lottie
@@ -22,6 +22,7 @@ export const BentoGrid = ({
   className?: string;
   children?: React.ReactNode;
 }) => {
+  
   return (
     <div
       className={cn(
@@ -60,7 +61,11 @@ export const BentoGridItem = ({
 
   const [copied, setCopied] = useState(false);
   const email = "Noumansdo737@gmail.com"; // Replace with your email
+  const [isClient, setIsClient] = useState(false);
 
+  useEffect(() => {
+    setIsClient(true); // This ensures the component is only rendered client-side
+  }, []);
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
@@ -172,9 +177,13 @@ export const BentoGridItem = ({
            
               
               <div className="mt-5 relative flex justify-center items-center">
-      {copied && (
+      {isClient && copied && (
         <div className="absolute -top-30 z-10">
-          <Lottie animationData={animationData} loop={false} style={{ height: 300, width: 300 }}  />
+          <Lottie
+            animationData={animationData}
+            loop={false}
+            style={{ height: 300, width: 300 }}
+          />
         </div>
       )}
 
