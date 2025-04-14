@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Color, Scene, Fog, PerspectiveCamera, Vector3, MeshPhongMaterial } from "three";
+import { Color, MeshPhongMaterial } from "three";
 import ThreeGlobe from "three-globe";
 import { Canvas, extend, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
@@ -16,7 +16,6 @@ declare module "@react-three/fiber" {
 extend({ ThreeGlobe });
 
 const RING_PROPAGATION_SPEED = 3;
-const aspect = 1.2;
 const cameraZ = 300;
 
 export type Position = {
@@ -79,7 +78,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
     ...globeConfig,
   };
 
-  // Initialize globe only once
+  // Initialize globe
   useEffect(() => {
     if (!globeRef.current) {
       globeRef.current = new ThreeGlobe();
@@ -91,7 +90,6 @@ export function Globe({ globeConfig, data }: WorldProps) {
   // Update material
   useEffect(() => {
     if (!globeRef.current || !isInitialized) return;
-
     const mat = globeRef.current.globeMaterial() as MeshPhongMaterial;
     mat.color = new Color(defaultProps.globeColor);
     mat.emissive = new Color(defaultProps.emissive!);
@@ -109,7 +107,6 @@ export function Globe({ globeConfig, data }: WorldProps) {
   useEffect(() => {
     if (!globeRef.current || !isInitialized) return;
 
-    // build unique points
     const pts: { lat: number; lng: number; size: number; order: number; color: string }[] = [];
     data.forEach((arc) => {
       pts.push({
@@ -128,8 +125,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
       });
     });
     const filteredPoints = pts.filter(
-      (v, i, a) =>
-        a.findIndex((v2) => v2.lat === v.lat && v2.lng === v.lng) === i
+      (v, i, a) => a.findIndex(v2 => v2.lat === v.lat && v2.lng === v.lng) === i
     );
 
     globeRef.current
@@ -143,21 +139,21 @@ export function Globe({ globeConfig, data }: WorldProps) {
 
     globeRef.current
       .arcsData(data)
-      .arcStartLat((d) => (d as Position).startLat)
-      .arcStartLng((d) => (d as Position).startLng)
-      .arcEndLat((d) => (d as Position).endLat)
-      .arcEndLng((d) => (d as Position).endLng)
+      .arcStartLat(d => (d as Position).startLat)
+      .arcStartLng(d => (d as Position).startLng)
+      .arcEndLat(d => (d as Position).endLat)
+      .arcEndLng(d => (d as Position).endLng)
       .arcColor((d: unknown) => (d as Position).color)
-      .arcAltitude((d) => (d as Position).arcAlt)
+      .arcAltitude(d => (d as Position).arcAlt)
       .arcStroke(() => [0.32, 0.28, 0.3][Math.floor(Math.random() * 3)])
       .arcDashLength(defaultProps.arcLength!)
-      .arcDashInitialGap((d) => (d as Position).order)
+      .arcDashInitialGap(d => (d as Position).order)
       .arcDashGap(15)
       .arcDashAnimateTime(() => defaultProps.arcTime!);
 
     globeRef.current
       .pointsData(filteredPoints)
-      .pointColor((d) => (d as { color: string }).color)
+      .pointColor(d => (d as { color: string }).color)
       .pointsMerge(true)
       .pointAltitude(0)
       .pointRadius(defaultProps.pointSize!);
@@ -191,7 +187,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
       const idxs = genRandomNumbers(0, data.length, Math.floor((data.length * 4) / 5));
       const rings = data
         .filter((_, i) => idxs.includes(i))
-        .map((d) => ({ lat: d.startLat, lng: d.startLng, color: d.color }));
+        .map(d => ({ lat: d.startLat, lng: d.startLng, color: d.color }));
       globeRef.current!.ringsData(rings);
     }, 2000);
     return () => clearInterval(iv);
@@ -233,15 +229,6 @@ export function World(props: WorldProps) {
       />
     </Canvas>
   );
-}
-
-export function hexToRgb(hex: string) {
-  const shorthand = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-  hex = hex.replace(shorthand, (_, r, g, b) => r + r + g + g + b + b);
-  const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return match
-    ? { r: parseInt(match[1], 16), g: parseInt(match[2], 16), b: parseInt(match[3], 16) }
-    : null;
 }
 
 export function genRandomNumbers(min: number, max: number, count: number) {
