@@ -1,3 +1,4 @@
+"use client"
 import { projects } from "@/data";
 import { FlipWords } from "./ui/flip-words";
 import { FaLocationArrow } from "react-icons/fa6";
