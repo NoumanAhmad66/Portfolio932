@@ -39,7 +39,7 @@ const Hero = () => {
             <Link href="/my-work">
     <HoverBorderGradient  className="rounded-lg flex justify-center items-center">
     <h3>Show My Work</h3>
-    <FaLocationArrow className="ms-2" size={18}/>
+    <FaLocationArrow className="ms-2 text-purple-400" size={18}/>
     </HoverBorderGradient>
      </Link>
 

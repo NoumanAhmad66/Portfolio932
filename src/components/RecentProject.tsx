@@ -15,7 +15,7 @@ const RecentProject = () => {
       </div>
         </div>
       
-      <div className="flex md:flex-wrap md:flex-row flex-col items-center justify-center  gap-x-[4.5rem] md:pt-0 pt-4 md:gap-y-0 gap-y-16">
+      <div className="flex md:flex-wrap md:flex-row flex-col items-center justify-center  gap-x-[4.5rem] md:pt-0 py-5 md:gap-y-0 gap-y-20">
         {projects.map((item) => (
           
           <div
@@ -26,7 +26,7 @@ const RecentProject = () => {
               title="/ui.aceternity.com"
               href="https://twitter.com/mannupaaji"
             >
-              <div className="relative flex items-center justify-center sm:w-[570px] md:w-[38vw] overflow-hidden sm:h-[40vh] h-[55vh] md:h-[21rem] mb-10">
+              <div className="relative flex items-center justify-center sm:w-[570px] md:w-[38vw] overflow-hidden sm:h-[40vh] h-[55vh] md:h-[21rem] mb-10 w-[80vw]">
                 <div
                   className="relative w-full h-full overflow-hidden lg:rounded-t-2xl"
                   style={{ backgroundColor: "#13162D" }}
