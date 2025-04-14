@@ -8,36 +8,39 @@ const RecentProject = () => {
     const words = ["Work", "Projects", "Websites", "Experiments" , "Showcase" ,"Solutions"];
   return (
      <div id="projects">
-        <div className="flex justify-center items-center px-4">
-      <div className="text-4xl mx-auto font-normal text-white">
+        <div className="flex justify-center items-center text-center">
+      <div className="text-3xl sm:text-4xl font-normal text-white">
        Some Of My Recent
         <FlipWords words={words}/> 
       </div>
         </div>
       
-      <div className="flex flex-wrap items-center justify-center p-y-4 gap-x-[4.5rem]">
+      <div className="flex md:flex-wrap md:flex-row flex-col items-center justify-center  gap-x-[4.5rem] md:pt-0 pt-4 md:gap-y-0 gap-y-16">
         {projects.map((item) => (
           
           <div
-            className="sm:h-[41rem] h-[32rem] lg:min-h-[32.5rem] flex items-center justify-center sm:w-[570px] md:w-[38vw]"
+            className="sm:h-[41rem] h-[24rem] lg:min-h-[32.5rem] flex items-center justify-center sm:w-[570px] md:w-[38vw]"
             key={item.id}
           >
             <PinContainer
               title="/ui.aceternity.com"
               href="https://twitter.com/mannupaaji"
             >
-              <div className="relative flex items-center justify-center sm:w-[570px] md:w-[38vw] overflow-hidden sm:h-[40vh] h-[30vh] md:h-[21rem] mb-10">
+              <div className="relative flex items-center justify-center sm:w-[570px] md:w-[38vw] overflow-hidden sm:h-[40vh] h-[55vh] md:h-[21rem] mb-10">
                 <div
                   className="relative w-full h-full overflow-hidden lg:rounded-t-2xl"
                   style={{ backgroundColor: "#13162D" }}
                 >
                   
-                  <Image src="/img/recentproj/bg.png" alt="bgimg" />
+                  <Image src="/img/recentproj/bg.png" alt="bgimg"  fill priority  />
                 </div>
                 <Image
                   src={item.img}
                   alt="cover"
                   className="z-10 absolute bottom-0"
+                  width={480}
+                  height={470}
+                  priority
                 />
               </div>
                <div className="px-4">
@@ -55,7 +58,7 @@ const RecentProject = () => {
                 {item.des}
               </p>
 
-              <div className="flex items-center justify-between mt-7 mb-3">
+              <div className="flex items-center justify-between mt-7 mb-3 md:flex-row flex-col">
                 <div className="flex items-center">
                   {item.iconLists.map((icon, index) => (
                     <div
@@ -65,12 +68,14 @@ const RecentProject = () => {
                         transform: `translateX(-${5 * index + 2}px)`,
                       }}
                     >
-                      <Image src={icon} alt="icon5" className="p-2" />
+                      <Image src={icon} alt="icon5" className="p-2" 
+                       fill
+                       priority />
                     </div>
                   ))}
                 </div>
 
-                <div className="flex justify-center items-center">
+                <div className="flex justify-center items-center ">
                   <h3 className="md:text-[16px] font-normal text-white">
                     Check Live Site 
                   </h3>

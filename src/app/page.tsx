@@ -9,7 +9,7 @@ export default function Home() {
     <div className="w-full">
        
       <Hero />
-      <div className="px-24">
+      <div className="md:px-24 px-3">
       <Grid/>
       <RecentProject/>
       </div>

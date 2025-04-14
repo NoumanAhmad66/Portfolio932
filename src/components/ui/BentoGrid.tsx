@@ -94,6 +94,8 @@ export const BentoGridItem = ({
               src={img}
               alt={img}
               className={cn(imgClassName, "object-cover object-center ")}
+              fill
+              priority 
             />
           )}
         </div>
@@ -105,7 +107,8 @@ export const BentoGridItem = ({
             <Image
               src={spareImg}
               alt={spareImg}
-              //   width={220}
+              fill
+              priority // optional: makes it preload for LCP boost
               className="object-cover object-center w-full h-full"
             />
           )}
