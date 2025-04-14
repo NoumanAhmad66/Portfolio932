@@ -1,10 +1,10 @@
 import { gridItems } from "@/data/index";
-import { BentoGridItem } from "./ui/BentoGrid";
+import { BentoGrid, BentoGridItem } from "./ui/BentoGrid";
 
 const Grid = () => {
   return (
     <section id="about ">
-      <div className="w-full py-20 mx-auto grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 md:grid-row-7 gap-4 lg:gap-8">
+      <BentoGrid className="w-full py-20 mx-auto">
         {gridItems.map((item, i) => (
           <BentoGridItem
             id={item.id}
@@ -20,7 +20,7 @@ const Grid = () => {
             spareImg={item.spareImg}
           />
         ))}
-      </div>
+      </BentoGrid>
     </section>
   );
 };
