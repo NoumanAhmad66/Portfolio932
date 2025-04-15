@@ -27,7 +27,7 @@ const RecentProject = () => {
               title="/ui.aceternity.com"
               href="https://twitter.com/mannupaaji"
             >
-              <div className="relative flex items-center justify-center sm:w-[570px] md:w-[38vw] overflow-hidden sm:h-[40vh] h-[55vh] md:h-[21rem] mb-10 w-[80vw]">
+              <div className="relative flex items-center justify-center sm:w-[570px] md:w-[38vw] overflow-hidden sm:h-[40vh] h-[30vh] md:h-[21rem] mb-10 w-[80vw]">
                 <div
                   className="relative w-full h-full overflow-hidden lg:rounded-t-2xl"
                   style={{ backgroundColor: "#13162D" }}
