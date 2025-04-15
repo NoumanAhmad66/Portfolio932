@@ -8,7 +8,7 @@ import Image from "next/image";
 const RecentProject = () => {
     const words = ["Work", "Projects", "Websites", "Experiments" , "Showcase" ,"Solutions"];
   return (
-     <div id="projects">
+     <div id="projects" className="pb-11 mb-3">
         <div className="flex justify-center items-center text-center">
       <div className="text-3xl sm:text-4xl font-normal text-white">
        Some Of My Recent
