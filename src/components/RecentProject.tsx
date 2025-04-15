@@ -16,7 +16,7 @@ const RecentProject = () => {
       </div>
         </div>
       
-      <div className="flex md:flex-wrap md:flex-row flex-col items-center justify-center  gap-x-[4.5rem] md:pt-0 py-5 md:gap-y-0 gap-y-20">
+      <div className="flex md:flex-wrap md:flex-row flex-col items-center justify-center  gap-x-[4.5rem] md:py-3 py-7 md:gap-y-0 gap-y-20">
         {projects.map((item) => (
           
           <div
